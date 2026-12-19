@@ -1,6 +1,6 @@
-# JARVIS Control Center
+# JARVIS OS — Control Center
 
-JARVIS brings task status, reminders, background jobs and briefing schedules into one operations dashboard. The synthetic demo shows those workflows without connecting a live account.
+The Control Center is the interface of JARVIS OS, a single-user operations system. It brings task status, reminders, background jobs and briefing schedules into one operations dashboard. The synthetic demo shows those workflows without connecting a live account.
 
 ![Desktop overview showing tasks, reminders and recent jobs](docs/desktop.png)
 
@@ -26,4 +26,4 @@ The accepted revision passed 116 Python tests, five frontend unit tests, and 12 
 
 This case study covers a synthetic loopback demo. API-level idempotency, live PostgreSQL behavior and Telegram delivery were outside the verified scope. The demo sends no messages.
 
-**Résumé line** — Hardened a Next.js operations dashboard against blind retries after ambiguous saves and verified the capped-list and cross-tab session cases in Chrome.
+**Engineering takeaway** — Hardened a Next.js operations dashboard against blind retries after ambiguous saves and verified the capped-list and cross-tab session cases in Chrome.

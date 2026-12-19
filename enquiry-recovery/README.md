@@ -27,4 +27,4 @@ Chrome retained all 20 distinct enquiries across 10 competing pairs and passed d
 
 The prototype coordinates tabs in one browser profile on the same origin. Owners are labels. Appointments and replies are simulated. Authentication, shared storage, cross-device coordination and calendar or messaging integration are outside the demo.
 
-**Résumé line** — Fixed a browser-local lost-update race with transactional IndexedDB writes and verified 20 out of 20 competing submissions in Chrome.
+**Engineering takeaway** — Fixed a browser-local lost-update race with transactional IndexedDB writes and verified 20 out of 20 competing submissions in Chrome.

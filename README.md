@@ -1,6 +1,19 @@
 # Engineering portfolio
 
-Two case studies on building and testing operator workflows. Both demonstrations use fictional data.
+I build and test practical software for personal operations, technical support and small-business workflows.
 
-- [JARVIS Control Center](jarvis-control-center/README.md) — Recovering from uncertain saves and verifying session behavior in an operations dashboard.
-- [Enquiry Recovery](enquiry-recovery/README.md) — Keeping simultaneous submissions and callback ownership consistent in a contractor demo.
+## Projects
+
+| Project | What it demonstrates | Evidence |
+| --- | --- | --- |
+| [JARVIS OS — Control Center](jarvis-control-center/README.md) | Task and reminder workflows, authenticated sessions and recovery from uncertain writes | [Desktop](jarvis-control-center/docs/desktop.png) · [Mobile](jarvis-control-center/docs/mobile.png) · [Recording](jarvis-control-center/workflow.webm) |
+| [Helpdesk Ticketing System](https://github.com/nexus001232/helpdesk-ticketing-system) | Flask and SQLite, ticket lifecycle, validation and operator authentication | [Source and setup](https://github.com/nexus001232/helpdesk-ticketing-system) · [Desktop](https://github.com/nexus001232/helpdesk-ticketing-system/blob/main/docs/ticket-queue.png) |
+| [Enquiry Recovery](enquiry-recovery/README.md) | Transactional browser storage, duplicate handling and callback ownership | [Desktop](enquiry-recovery/docs/desktop.png) · [Mobile](enquiry-recovery/docs/mobile.png) · [Recording](enquiry-recovery/workflow.webm) |
+
+## Engineering focus
+
+- **Reliability:** reproduce failure modes, fix the cause and verify the affected behavior.
+- **Security and privacy:** keep personal data, credentials and live integrations outside public demonstrations.
+- **Reproducibility:** document implementation decisions, test scope and known limits alongside demonstrations.
+
+The Helpdesk source is public. JARVIS OS and Enquiry Recovery are presented here as case studies with fictional data; their current demonstrations are recordings, not public hosted services.
