@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Engineering Resilience Portfolio · Interactive Showcase</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Engineering portfolio</span>
+      </div>
+      <nav aria-label="Portfolio sections" class="top-nav">
+        <a href="#helpdesk-lab">Helpdesk Lab</a>
+        <a href="#mission-control">Mission Control</a>
+        <a href="#enquiry-recovery">Enquiry Recovery</a>
+        <a href="#evidence-hosting">Test results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Reliability engineering</p>
+        <h1>What happens when a save fails?</h1>
+        <p class="hero-lead">I build tools for support teams and small businesses. Explore how I handle locked databases, uncertain saves and competing updates.</p>
+
+        <div class="jump-grid">
+          <article class="jump-card">
+            <p class="card-tag">01 · Linux / API / SQLite</p>
+            <h2>Helpdesk Support Lab</h2>
+            <p>Diagnose a failed ticket, recover the queue and explain the fix to a customer.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#helpdesk-lab">Diagnose a ticket</a>
+              <a class="btn btn-ghost" href="https://github.com/nexus001232/helpdesk-ticketing-system" rel="noopener noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="jump-card">
+            <p class="card-tag">02 · Control Plane / Audit</p>
+            <h2>JARVIS Mission Control</h2>
+            <p>Decide when to retry a task and see how signing out affects another tab.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#mission-control">Test a save</a>
+              <a class="btn btn-ghost" href="https://github.com/nexus001232/jarvis-os-community" rel="noopener noreferrer">Source</a>
+            </div>
+          </article>
+
+          <article class="jump-card">
+            <p class="card-tag">03 · Concurrency / Sync</p>
+            <h2>Enquiry Recovery</h2>
+            <p>Replay a lost response and resolve a callback conflict between two devices.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#enquiry-recovery">Simulate sync</a>
+              <a class="btn btn-ghost" href="https://github.com/nexus001232/engineering-portfolio/tree/main/enquiry-recovery" rel="noopener noreferrer">Case study</a>
+            </div>
+          </article>
+        </div>
+        <p class="note-line">
+          These simulations use fictional data in your browser. Source links and recordings show the public releases. The exercises also cover local experiments.
+        </p>
+      </div>
+    </section>
+
+    <section id="helpdesk-lab" class="project-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · Helpdesk Technical Support Lab</p>
+            <h2>Recover a failing ticket queue</h2>
+            <p class="section-summary">
+              The local lab extends the Flask &amp; SQLite service desk with Basic-Auth-protected <code>/healthz</code>, fail-closed HMAC-SHA256 webhook intake,
+              configurable <code>HELPDESK_DB_BUSY_TIMEOUT_MS</code>, and three verified incident drills captured in disposable environments.
+            </p>
+          </div>
+        </div>
+
+        <p class="sandbox-banner" role="note">
+          Simulated incident walkthrough · Replays verified outputs from a local support lab · Zero live containers
+        </p>
+
+        <div class="sandbox-panel" id="hd-sandbox">
+          <div class="tab-bar" role="group" aria-label="Helpdesk incidents">
+            <button type="button" class="tab-btn is-active" aria-pressed="true" data-hd-incident="INC-01">INC-01 · Auth &amp; RO Mount</button>
+            <button type="button" class="tab-btn" aria-pressed="false" data-hd-incident="INC-02">INC-02 · Webhook &amp; Replay</button>
+            <button type="button" class="tab-btn" aria-pressed="false" data-hd-incident="INC-03">INC-03 · Lock &amp; Recovery</button>
+          </div>
+          <div class="step-bar" role="group" aria-label="Incident workflow steps">
+            <button type="button" class="step-btn is-active" aria-pressed="true" data-hd-step="failure">1. Failure</button>
+            <button type="button" class="step-btn" aria-pressed="false" data-hd-step="diagnose">2. Diagnose</button>
+            <button type="button" class="step-btn" aria-pressed="false" data-hd-step="remediate">3. Remediate &amp; Verify</button>
+            <button type="button" class="step-btn" aria-pressed="false" data-hd-step="customer">4. Customer Note</button>
+          </div>
+          <div class="stepper-body" id="hd-output" aria-live="polite">
+            <div class="stepper-meta">
+              <span class="status-chip" id="hd-status">HTTP 503 / 500</span>
+              <span class="stepper-ref" id="hd-ref">KB-01 · Docker disposable run</span>
+            </div>
+            <h3 id="hd-title">Service fail-closed without password hash and read-only SQLite mount failure</h3>
+            <p id="hd-summary"></p>
+            <pre class="code-box"><code id="hd-command"></code></pre>
+            <div class="evidence-callout" id="hd-detail"></div>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-card">
+            <img src="assets/helpdesk-desktop.png" alt="Helpdesk ticketing dashboard desktop baseline view" loading="lazy">
+            <figcaption>Desktop queue with SLA overdue triage and fail-closed Basic Auth.</figcaption>
+          </figure>
+          <figure class="media-card media-mobile">
+            <img src="assets/helpdesk-mobile.png" alt="Helpdesk ticketing interface on a 390px mobile viewport" loading="lazy">
+            <figcaption>Responsive 390px mobile view with zero horizontal overflow.</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="mission-control" class="project-section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · JARVIS Mission Control</p>
+            <h2>Handle an uncertain save</h2>
+            <p class="section-summary">
+              The local prototype connects the Next.js 16 &amp; Python 3.14 loopback Control Center to a read-only <code>GET /executions</code> endpoint and adds
+              fail-closed bridge reconciliation (<code>--reconcile</code>) and inventory (<code>--status-json</code>).
+            </p>
+          </div>
+        </div>
+
+        <p class="sandbox-banner" role="note">
+          Simulated control center walkthrough · Synthetic fixture data · Live dispatch disabled (operator trust anchor required)
+        </p>
+
+        <div class="dual-grid">
+          <div class="sandbox-panel">
+            <h3>Panel A · Ambiguous Save &amp; Session Fence</h3>
+            <p class="panel-desc">Choose a simulated <code>POST /tasks</code> outcome to compare how the UI prevents blind retries and clears stale sessions across tabs.</p>
+            <div class="control-row">
+              <label for="mc-outcome">Simulated outcome</label>
+              <select id="mc-outcome">
+                <option value="201">201 Created</option>
+                <option value="500">500 / Network Drop (ambiguous)</option>
+                <option value="400">400 Validation Error</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="mc-submit-task">Submit task</button>
+              <button type="button" class="btn btn-secondary" id="mc-signout-b">Sign out in Tab B</button>
+              <button type="button" class="btn btn-ghost" id="mc-signin-reset">Sign back in</button>
+            </div>
+            <div class="sim-state" id="mc-panel-a-state" aria-live="polite">
+              <p><strong>Session (Tab A):</strong> <span id="mc-session-state">Active</span></p>
+              <p><strong>Editor modal:</strong> <span id="mc-editor-state">Open · Draft ready</span></p>
+              <p id="mc-panel-a-msg" class="sim-msg">Ready to test a simulated task save.</p>
+            </div>
+          </div>
+
+          <div class="sandbox-panel">
+            <h3>Panel B · Execution Mode &amp; Reconciliation</h3>
+            <p class="panel-desc">Toggle between synthetic fixtures and a sanitized audit example. Both are read-only.</p>
+            <div class="tab-bar" role="group" aria-label="Execution mode">
+              <button type="button" class="tab-btn is-active" aria-pressed="true" data-mc-mode="simulated">Simulated Fixtures</button>
+              <button type="button" class="tab-btn" aria-pressed="false" data-mc-mode="actual">Audit example</button>
+            </div>
+            <p class="mode-strip" id="mc-mode-banner" role="status"></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Execution records">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Task</th>
+                    <th scope="col">Mode</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Approval / Integrity</th>
+                  </tr>
+                </thead>
+                <tbody id="mc-exec-rows"></tbody>
+              </table>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="mc-reconcile">Simulate --reconcile</button>
+            </div>
+            <p id="mc-reconcile-msg" class="sim-msg" aria-live="polite">Bridge reservation check idle.</p>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-card">
+            <img src="jarvis-control-center/docs/desktop.png" alt="JARVIS Mission Control Overview dashboard on desktop" loading="lazy">
+            <figcaption>Control Center Overview on desktop with strict loopback proxy checks.</figcaption>
+          </figure>
+          <figure class="media-card media-mobile">
+            <img src="jarvis-control-center/docs/mobile.png" alt="Control Center on mobile" loading="lazy">
+            <figcaption>Control Center on mobile</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>Watch the Control Center workflow</summary>
+          <figure class="video-card">
+            <video aria-label="Control Center workflow" controls muted playsinline preload="metadata" src="jarvis-control-center/workflow.webm"></video>
+            <figcaption>Control Center · Public release with fictional data</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section id="enquiry-recovery" class="project-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · Enquiry Recovery</p>
+            <h2>Keep one owner per callback</h2>
+            <p class="section-summary">
+              The sync prototype keeps the IndexedDB single-transaction concurrency fix (<code>?mode=local</code> fallback) and adds a loopback Python stdlib
+              SQLite WAL server with durable <code>client_request_id</code> idempotency and optimistic <code>409</code> handoff guards.
+            </p>
+          </div>
+        </div>
+
+        <p class="sandbox-banner" role="note">
+          Simulated two-device sync sandbox · Models a SQLite staging environment in-browser · Fictional <code>.test</code> enquiries only · No external messages
+        </p>
+
+        <div class="sandbox-panel">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="enq-submit-a">Submit on Device A</button>
+            <button type="button" class="btn btn-secondary" id="enq-sync-b">Sync Device B</button>
+            <button type="button" class="btn btn-secondary" id="enq-dropped-retry">Dropped 201 + Retry</button>
+            <button type="button" class="btn btn-secondary" id="enq-urgent-dup">Urgent Duplicate</button>
+            <button type="button" class="btn btn-secondary" id="enq-compete">Compete Handoff (409)</button>
+            <button type="button" class="btn btn-ghost" id="enq-reset">Reset Sandbox</button>
+          </div>
+          <p class="sim-msg" id="enq-status" aria-live="polite">Simulated server empty · 2 mock booking slots available (09:00, 14:00).</p>
+          <div class="dual-grid">
+            <div class="device-box">
+              <h3>Device A (local view · v<span id="enq-dev-a-ver">0</span>)</h3>
+              <ul class="queue-list" id="enq-dev-a-list"></ul>
+            </div>
+            <div class="device-box">
+              <h3>Device B (local view · v<span id="enq-dev-b-ver">0</span>)</h3>
+              <p class="sync-flag" id="enq-b-flag">In sync with simulated server.</p>
+              <ul class="queue-list" id="enq-dev-b-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-card">
+            <img src="enquiry-recovery/docs/desktop.png" alt="Enquiry Recovery baseline IndexedDB interface" loading="lazy">
+            <figcaption>The public demo stores enquiries in IndexedDB.</figcaption>
+          </figure>
+          <figure class="media-card media-mobile">
+            <img src="enquiry-recovery/docs/mobile.png" alt="Enquiry Recovery on mobile" loading="lazy">
+            <figcaption>Enquiry Recovery on mobile</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary>Watch the Enquiry Recovery workflow</summary>
+          <figure class="video-card">
+            <video aria-label="Enquiry Recovery workflow" controls muted playsinline preload="metadata" src="enquiry-recovery/workflow.webm"></video>
+            <figcaption>Enquiry Recovery · Public release with fictional data</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section id="evidence-hosting" class="project-section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · Test results</p>
+            <h2>Evidence from the local engineering labs</h2>
+            <p class="section-summary">
+              These results come from separate local project tests. The simulations above illustrate selected cases.
+            </p>
+          </div>
+        </div>
+
+        <div class="evidence-grid">
+          <article class="evidence-card">
+            <h3>Helpdesk Support Lab</h3>
+
+            <ul>
+              <li>21/21 pytest passing (17 baseline + 4 new)</li>
+              <li>3/3 real incidents verified (INC-01 Docker, INC-02 webhook, INC-03 SQLite lock)</li>
+              <li>3 KB articles with customer-facing resolution notes</li>
+            </ul>
+          </article>
+          <article class="evidence-card">
+            <h3>JARVIS Mission Control</h3>
+
+            <ul>
+              <li>25/25 bridge reconciliation &amp; status inventory tests</li>
+              <li>120/120 backend API unit tests</li>
+              <li>5/5 frontend unit · lint, typecheck, build · 13/13 Chrome Playwright + axe-core</li>
+              <li>Trust anchor absent; live dispatch remains disabled</li>
+            </ul>
+          </article>
+          <article class="evidence-card">
+            <h3>Enquiry Recovery</h3>
+
+            <ul>
+              <li>3/3 IndexedDB Playwright stages (20/20 cross-tab races preserved)</li>
+              <li>9/9 SQLite WAL concurrency &amp; idempotency tests</li>
+              <li>7/7 two-isolated-context Chrome staging checks</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Static engineering portfolio showcase · All browser sandboxes use synthetic data · No external messages or live backends.</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
