@@ -6,7 +6,7 @@ I build and test practical software for personal operations, technical support a
 
 | Project | What it demonstrates | Evidence |
 | --- | --- | --- |
-| [JARVIS OS — Control Center](jarvis-control-center/README.md) | Task and reminder workflows, authenticated sessions and recovery from uncertain writes | [Desktop](jarvis-control-center/docs/desktop.png) · [Mobile](jarvis-control-center/docs/mobile.png) · [Recording](jarvis-control-center/workflow.webm) |
+| [JARVIS OS — Control Center](jarvis-control-center/README.md) | Task and reminder workflows, authenticated sessions and recovery from uncertain writes | [Community source](https://github.com/nexus001232/jarvis-os-community) · [Desktop](jarvis-control-center/docs/desktop.png) · [Mobile](jarvis-control-center/docs/mobile.png) · [Recording](jarvis-control-center/workflow.webm) |
 | [Helpdesk Ticketing System](https://github.com/nexus001232/helpdesk-ticketing-system) | Flask and SQLite, ticket lifecycle, validation and operator authentication | [Source and setup](https://github.com/nexus001232/helpdesk-ticketing-system) · [Desktop](https://github.com/nexus001232/helpdesk-ticketing-system/blob/main/docs/ticket-queue.png) |
 | [Enquiry Recovery](enquiry-recovery/README.md) | Transactional browser storage, duplicate handling and callback ownership | [Desktop](enquiry-recovery/docs/desktop.png) · [Mobile](enquiry-recovery/docs/mobile.png) · [Recording](enquiry-recovery/workflow.webm) |
 
@@ -16,4 +16,4 @@ I build and test practical software for personal operations, technical support a
 - **Security and privacy:** keep personal data, credentials and live integrations outside public demonstrations.
 - **Reproducibility:** document implementation decisions, test scope and known limits alongside demonstrations.
 
-The Helpdesk source is public. JARVIS OS and Enquiry Recovery are presented here as case studies with fictional data; their current demonstrations are recordings, not public hosted services.
+Helpdesk and the sanitized JARVIS OS Community synthetic Control Center release are public source repositories (MIT). The private JARVIS OS repository and Enquiry Recovery remain private; demonstrations use fictional data and run locally or as recordings, not as public hosted services.

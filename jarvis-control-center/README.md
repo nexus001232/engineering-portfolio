@@ -4,7 +4,7 @@ The Control Center is the interface of JARVIS OS, a single-user operations syste
 
 ![Desktop overview showing tasks, reminders and recent jobs](docs/desktop.png)
 
-[Mobile overview](docs/mobile.png) · [Watch task creation and return to Overview](workflow.webm)
+[Public community source (MIT)](https://github.com/nexus001232/jarvis-os-community) · [Mobile overview](docs/mobile.png) · [Watch task creation and return to Overview](workflow.webm)
 
 ## Handling a save with an unknown outcome
 
