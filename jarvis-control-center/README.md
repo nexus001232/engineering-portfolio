@@ -22,7 +22,7 @@ flowchart LR
 
 ## Verification
 
-The accepted revision passed 116 Python tests, five frontend unit tests, and 12 Chrome scenarios. An independent Chrome pass dropped real fixture success responses, injected a stale read and returned a health 503. It observed one saved record in the capped reminder and stale task cases, demo labeling in all five views, successful correction after a 400, and sign-out across both tabs.
+The original private Control Center candidate passed 116 Python tests, five frontend unit tests, and 12 Chrome scenarios. The separately verified public [community release](https://github.com/nexus001232/jarvis-os-community/commit/1962a9d2334acacb1ac0604ddd538ae3831caf55) exports a smaller test scope: 54 Python tests (46 without optional dependencies), five frontend unit tests, and 12 Chrome scenarios. An independent Chrome pass dropped real fixture success responses, injected a stale read and returned a health 503. It observed one saved record in the capped reminder and stale task cases, demo labeling in all five views, successful correction after a 400, and sign-out across both tabs.
 
 This case study covers a synthetic loopback demo. API-level idempotency, live PostgreSQL behavior and Telegram delivery were outside the verified scope. The demo sends no messages.
 
