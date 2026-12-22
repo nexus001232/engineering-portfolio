@@ -1,6 +1,6 @@
 # Static portfolio release
 
-The starting revision is `94c2f1cdbfe8b2ae02cedd1b048deffdbffd0bfa`. Both existing release directories stay intact. The simulations and two Helpdesk screenshots derive from reviewed demo `82d8c7c6d2da6ba9e235a190a41dd37c1b193108`. The other images and recordings come from the existing releases. The browser uses in-memory examples. No server, accounts, credentials or third-party scripts are required at runtime.
+The starting revision is `94c2f1cdbfe8b2ae02cedd1b048deffdbffd0bfa`. Both existing release directories stay intact. The simulations derive from the reviewed PE-1 portfolio demo (commit `82d8c7c6d2da6ba9e235a190a41dd37c1b193108` in the portfolio-demo bundle). The Helpdesk screenshots are exact copies of `docs/ticket-queue.png` and `docs/mobile.png` from Helpdesk release candidate `3775fa99d035e8208ef75e1abab59fde63fd98bf`, respectively. The Community test results refer to `66b3f5c6f59c16ae047726cf80e88dcbaad35440`. The other images and recordings come from the existing releases. The browser uses in-memory examples. No server, accounts, credentials or third-party scripts are required at runtime.
 
 ## Verify a candidate
 
