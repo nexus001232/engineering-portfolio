@@ -17,3 +17,9 @@ I build and test practical software for personal operations, technical support a
 - **Reproducibility:** document implementation decisions, test scope and known limits alongside demonstrations.
 
 Helpdesk and the sanitized JARVIS OS Community synthetic Control Center release are public source repositories (MIT). The private JARVIS OS repository and Enquiry Recovery remain private; demonstrations use fictional data and run locally or as recordings, not as public hosted services.
+
+## Interactive portfolio
+
+[The static site](index.html) illustrates incident recovery, uncertain writes and conflicting assignments with fictional data. The linked projects and recordings cover public releases. The simulations also illustrate local prototypes. Project test counts come from the reviewed demo and are separate from this site's CI.
+
+See [verification, deployment and rollback](RELEASE.md) and the [public file manifest](public.sha256).
